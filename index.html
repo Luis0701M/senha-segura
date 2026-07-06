@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerador de Senhas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>GERADOR DE SENHAS</h1>
+
+    <section class="controls">
+      <div class="length-container">
+        <label for="length">
+          <span>TAMANHO_DA_SENHA:</span>
+          <span id="lengthValue" class="neon-text">16</span>
+        </label>
+        <input type="range" id="length" min="8" max="64" value="16" />
+      </div>
+
+      <fieldset>
+        <legend>FILTROS_DE_SEGURANÇA</legend>
+        <label><input type="checkbox" id="includeUppercase" checked /> [A-Z] Maiúsculas</label>
+        <label><input type="checkbox" id="includeLowercase" checked /> [a-z] Minúsculas</label>
+        <label><input type="checkbox" id="includeNumbers" checked /> [0-9] Números</label>
+        <label><input type="checkbox" id="includeSymbols" checked /> [!@#] Símbolos</label>
+      </fieldset>
+
+      <button id="generateBtn" type="button">INICIAR_GERAÇÃO</button>
+    </section>
+
+    <section class="output">
+      <div class="password-wrapper">
+        <input type="text" id="password" readonly placeholder="AGUARDANDO_COMANDO..." />
+        <button id="toggleVisibility" type="button" title="Mostrar/Ocultar">👁️</button>
+        <button id="copyBtn" type="button" class="action-btn">COPIAR</button>
+      </div>
+      
+      <div id="strengthMeter"><div id="strengthBar"></div></div>
+      <p id="strengthText"></p>
+    </section>
+
+    <section class="history-section">
+      <button id="toggleHistory" type="button">LOG_DE_SENHAS (0) ▼</button>
+      <div id="historyWrapper" class="hidden">
+        <ul id="historyList"></ul>
+        <button id="clearHistoryBtn" type="button">LIMPAR_LOGS</button>
+      </div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
